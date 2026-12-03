@@ -31,6 +31,7 @@ repositories call to release. It has no build, package or version of its own.
 | Changing `publish.yml` | [`.agents/workflows/publish-workflow.md`](.agents/workflows/publish-workflow.md) |
 | Changing `release.yml` | [`.agents/workflows/release-workflow.md`](.agents/workflows/release-workflow.md) |
 | Changing an input, output or permission | [`.agents/rules/caller-contract.md`](.agents/rules/caller-contract.md) |
+| Step-by-step procedures for repeatable tasks | [`.agents/index/skills-index.md`](.agents/index/skills-index.md) |
 | Every index | [`.agents/index/root-index.md`](.agents/index/root-index.md) |
 
 Branching, commits, pull requests and the plan workflow follow the owner's shared
