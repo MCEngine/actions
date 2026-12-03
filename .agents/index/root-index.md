@@ -11,3 +11,4 @@ This file lists indexes only.
 |---|---|---|
 | [`agent-wiki-index.md`](agent-wiki-index.md) | `.agents/wiki/` | You need the layout, how callers use the workflows, or how to check a change. |
 | [`agents-index.md`](agents-index.md) | `.agents/` rule and workflow files | You change a workflow, an input, an output, a permission or a caller convention. |
+| [`skills-index.md`](skills-index.md) | `.agents/skills/` | You add a workflow input, output or caller secret. |
