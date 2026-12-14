@@ -21,8 +21,7 @@ Outcome: `AGENTS.md` and `.agents/**` stay accurate after every change to this r
 | Folder | Holds |
 |--------|-------|
 | `.agents/workflows/` | Domain docs for `.github/workflows/` and the caller contract |
-| `.agents/skills/workflows/` | Procedures for changing the reusable workflows |
-| `.agents/skills/agent-docs/` | This skill |
+| `.agents/skills/{skill-name}/SKILL.md` | Procedures, one folder per skill. |
 | `.agents/state/` | `project-status.md`, `open-work.md`, `known-issues.md` |
 | `.agents/history/` | `history-index.md` and `{YYYY}/{MM}/{YYYY-MM-DD}-{slug}.md` entries |
 | `.agents/decisions/` | `decisions-index.md` and `{NNNN}-{slug}.md` records |
