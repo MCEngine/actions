@@ -6,7 +6,7 @@ tags:
   - area/agent-docs
 date: 2026-12-04
 related:
-  - "[[maintain-agent-docs]]"
+  - "[Maintain Agent Docs](../../../skills/maintain-agent-docs/SKILL.md)"
 ---
 
 # 2026-12-04 Update Agent Docs
@@ -26,8 +26,8 @@ Reorganized the agent docs into one `workflows` domain folder, brought every fil
 - Moved: `.agents/rules/caller-contract.md` to [[caller-contract]].
 - Moved: `.agents/wiki/context/repository-map.md` to [[caller-usage]] (layout table dropped, `AGENTS.md` owns the map).
 - Updated: [[publish-workflow]], [[release-workflow]] (frontmatter, wikilinks, full input list).
-- Updated: [[add-workflow-input]], [[add-workflow-output]], [[add-caller-secret]] (skill template).
-- Created: [[maintain-agent-docs]].
+- Updated: [Add a Workflow Input](../../../skills/add-workflow-input/SKILL.md), [Add a Workflow Output](../../../skills/add-workflow-output/SKILL.md), [Add a Caller Secret](../../../skills/add-caller-secret/SKILL.md) (skill template).
+- Created: [Maintain Agent Docs](../../../skills/maintain-agent-docs/SKILL.md).
 - Created: [[project-status]], [[open-work]], [[known-issues]].
 - Created: [[decisions-index]], [[0001-release-branch-merge-gates-publish]], [[0002-release-runs-after-publish]], [[0003-callers-pin-master]].
 - Created: [[history-index]], [[2026-12-04-repository-baseline]], this entry.
@@ -35,5 +35,5 @@ Reorganized the agent docs into one `workflows` domain folder, brought every fil
 
 ## Verification
 
-- Duplicate file name, frontmatter and wikilink checks from [[maintain-agent-docs]]: pass.
+- Duplicate file name, frontmatter and wikilink checks from [Maintain Agent Docs](../../../skills/maintain-agent-docs/SKILL.md): pass.
 

@@ -47,10 +47,10 @@ updated: 2026-12-04
 
 ## Skills
 
-- [Add a Workflow Input](.agents/skills/workflows/add-workflow-input.md): adding an input to `publish.yml` or `release.yml`.
-- [Add a Workflow Output](.agents/skills/workflows/add-workflow-output.md): exposing a new output to the calling workflow.
-- [Add a Caller Secret](.agents/skills/workflows/add-caller-secret.md): making a workflow read a new secret from the caller.
-- [Maintain Agent Docs](.agents/skills/agent-docs/maintain-agent-docs.md): keeping `AGENTS.md` and `.agents/` current during every task.
+- [Add a Workflow Input](.agents/skills/add-workflow-input/SKILL.md): adding an input to `publish.yml` or `release.yml`.
+- [Add a Workflow Output](.agents/skills/add-workflow-output/SKILL.md): exposing a new output to the calling workflow.
+- [Add a Caller Secret](.agents/skills/add-caller-secret/SKILL.md): making a workflow read a new secret from the caller.
+- [Maintain Agent Docs](.agents/skills/maintain-agent-docs/SKILL.md): keeping `AGENTS.md` and `.agents/` current during every task.
 
 ## State and History
 
@@ -63,4 +63,4 @@ updated: 2026-12-04
 ## Working Rules
 
 - Before starting a task, read Project Status and Open Work.
-- After changing the repository, update the affected `.agents/` files and add a history entry, as described in [Maintain Agent Docs](.agents/skills/agent-docs/maintain-agent-docs.md).
+- After changing the repository, update the affected `.agents/` files and add a history entry, as described in [Maintain Agent Docs](.agents/skills/maintain-agent-docs/SKILL.md).
