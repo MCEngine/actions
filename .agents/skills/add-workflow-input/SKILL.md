@@ -1,14 +1,10 @@
 ---
-name: Add a Workflow Input
+name: add-workflow-input
 description: Steps for adding an input to publish.yml or release.yml without changing the behavior of existing callers. Use when a caller needs a new option.
-tags:
-  - agents/skill
-  - area/workflows
-related:
-  - "[[caller-contract]]"
-  - "[[publish-workflow]]"
-  - "[[release-workflow]]"
-updated: 2026-12-04
+metadata:
+  tags: agents/skill area/workflows
+  related: "caller-contract publish-workflow release-workflow"
+  updated: "2026-12-14"
 ---
 
 # Add a Workflow Input
@@ -37,4 +33,4 @@ Outcome: a new `workflow_call` input that existing callers do not need to pass.
 
 ## Related
 
-- [[add-caller-secret|Add a Caller Secret]]: when the new input gates a step that needs a secret.
+- [Add a Caller Secret](../add-caller-secret/SKILL.md): when the new input gates a step that needs a secret.

@@ -1,14 +1,10 @@
 ---
-name: Add a Workflow Output
+name: add-workflow-output
 description: Steps for exposing a new output from publish.yml or release.yml to the calling workflow. Use when a caller must read a value a run produces.
-tags:
-  - agents/skill
-  - area/workflows
-related:
-  - "[[caller-contract]]"
-  - "[[publish-workflow]]"
-  - "[[release-workflow]]"
-updated: 2026-12-04
+metadata:
+  tags: agents/skill area/workflows
+  related: "caller-contract publish-workflow release-workflow"
+  updated: "2026-12-14"
 ---
 
 # Add a Workflow Output
@@ -37,4 +33,4 @@ Outcome: a new `workflow_call` output that is set on every path a run takes.
 
 ## Related
 
-- [[add-workflow-input|Add a Workflow Input]]
+- [Add a Workflow Input](../add-workflow-input/SKILL.md)
