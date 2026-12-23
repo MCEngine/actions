@@ -10,6 +10,7 @@ updated: 2026-12-14
 
 ## 2026
 
+- 2026-12-23: [[2026-12-23-sha256-checkout|SHA-256 Checkout]]
 - 2026-12-14: [[2026-12-14-convert-skills-to-skill-md|Convert Skills To SKILL.md]]
 - 2026-12-04: [[2026-12-04-update-agent-docs|Update Agent Docs]]
 - 2026-12-04: [[2026-12-04-repository-baseline|Repository Baseline]]

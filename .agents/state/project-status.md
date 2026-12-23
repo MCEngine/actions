@@ -3,7 +3,7 @@ name: Project Status
 description: Current state of MCEngine/actions, including implemented workflows, check health and the versions the workflows pin, as last verified.
 tags:
   - agents/state
-updated: 2026-12-04
+updated: 2026-12-23
 ---
 
 # Project Status
@@ -28,9 +28,9 @@ updated: 2026-12-04
 
 - Runners: `ubuntu-latest` in both workflows.
 - JDK: Temurin, `java-version` input default `25`, in `.github/workflows/publish.yml` and `.github/workflows/release.yml`.
-- Actions: `actions/checkout@v4`, `actions/setup-java@v4`, `actions/upload-artifact@v4`, `actions/download-artifact@v4`.
+- Actions: `actions/checkout@v6`, `actions/setup-java@v4`, `actions/upload-artifact@v4`, `actions/download-artifact@v4`.
 - The repository has no version, tags or releases of its own.
 
 ## Last Change
 
-- [[2026-12-04-update-agent-docs|2026-12-04 Update Agent Docs]]
+- [[2026-12-23-sha256-checkout|2026-12-23 SHA-256 Checkout]]
