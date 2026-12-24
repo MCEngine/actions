@@ -77,7 +77,7 @@ jobs:
       artifact-id: ${{ steps.upload.outputs.artifact-id }}
     steps:
       - name: Check out
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
         with:
           ref: ${{ github.event.workflow_run.head_sha || github.sha }}
 
@@ -120,13 +120,13 @@ jobs:
 
       - name: Check out the tag
         if: steps.release.outputs.release == 'true'
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
         with:
           ref: refs/tags/${{ steps.release.outputs.tag }}
 
       - name: Set up JDK ${{ inputs.java-version }}
         if: steps.release.outputs.release == 'true'
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: ${{ inputs.java-version }}
@@ -177,7 +177,7 @@ jobs:
       - name: Upload the jars to the run
         id: upload
         if: steps.release.outputs.release == 'true'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: plugin-jars
           path: release/*.jar
@@ -197,13 +197,13 @@ jobs:
       TAG: ${{ needs.build.outputs.tag }}
     steps:
       - name: Check out the changelog
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
         with:
           ref: refs/tags/${{ needs.build.outputs.tag }}
           sparse-checkout: wiki/logs
 
       - name: Download the jars
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: plugin-jars
           path: release

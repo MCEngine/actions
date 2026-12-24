@@ -111,7 +111,7 @@ jobs:
 
       - name: Check out
         if: steps.gate.outputs.run == 'true'
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
         with:
           ref: ${{ steps.gate.outputs.sha }}
 
@@ -144,7 +144,7 @@ jobs:
 
       - name: Set up JDK ${{ inputs.java-version }}
         if: steps.release.outputs.publish == 'true'
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: ${{ inputs.java-version }}
