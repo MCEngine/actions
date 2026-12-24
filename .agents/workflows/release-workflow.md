@@ -27,8 +27,8 @@ Release on `workflow_run` when Publish completes, or by hand with `workflow_disp
    pull request or a manual Publish. The tag is the `tag` input, or `v{project-version}`.
 2. **Skip.** Stops when the tag does not exist or already has a release.
 3. **Build job.** Checks out the tag, runs `assemble-task`, and collects one jar per glob in
-   `jars` (default `platforms/engine/build/libs/*-{version}.jar`), ignoring sources and
-   javadoc jars. The jars travel to the release job as a one-day workflow artifact.
+   `jars` (empty means `build/libs/*-{version}.jar`, or `platforms/engine/build/libs/*-{version}.jar`
+   when the tag has a `platforms/engine` module), ignoring sources and javadoc jars. The jars travel to the release job as a one-day workflow artifact.
 4. **Release job.** Writes the notes from `wiki/logs/{Major}/{Minor}/{Patch}/CHANGELOG.md` in
    the tagged commit, rewriting relative links to absolute links at the tag. Without a
    changelog it falls back to `--generate-notes`. Creates the release with the jars, then

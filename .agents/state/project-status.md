@@ -35,4 +35,4 @@ updated: 2026-12-24
 
 ## Last Change
 
-- [[2026-12-24-newest-actions|2026-12-24 Newest Actions]]
+- [[2026-12-24-server-jar-path|2026-12-24 Server Jar Path]]
