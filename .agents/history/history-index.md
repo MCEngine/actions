@@ -10,6 +10,7 @@ updated: 2026-12-24
 
 ## 2026
 
+- 2026-12-24: [[2026-12-24-one-server-jar-path|One Server Jar Path]]
 - 2026-12-24: [[2026-12-24-server-jar-path|Server Jar Path]]
 - 2026-12-24: [[2026-12-24-newest-actions|Newest Actions]]
 - 2026-12-24: [[2026-12-24-agent-skills|Agent Skills]]

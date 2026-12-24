@@ -5,8 +5,7 @@ name: Release
 # github.* value and the token below belong to the plugin, not to this one.
 #
 # It builds the plugin's distributed jars, by default the one universal jar in
-# build/libs, or in platforms/engine/build/libs for a plugin that still has that
-# module, and attaches them to a GitHub release for the v{version} tag
+# build/libs, and attaches them to a GitHub release for the v{version} tag
 # that Publish created. The library modules are bundled inside that jar, so
 # they are not attached on their own.
 #
@@ -43,11 +42,9 @@ on:
           Newline-separated globs of the jars to attach, relative to the
           repository root. {version} is replaced by the tag's version, and each
           glob must match exactly one jar that is not a sources or javadoc jar.
-          Empty for build/libs/*-{version}.jar, or, when the tag has a
-          platforms/engine module, platforms/engine/build/libs/*-{version}.jar.
         required: false
         type: string
-        default: ''
+        default: build/libs/*-{version}.jar
       java-version:
         description: JDK version used to build the plugin.
         required: false
@@ -153,10 +150,6 @@ jobs:
           if [ "v$version" != "$TAG" ]; then
             echo "::error::$TAG holds project-version $version"
             exit 1
-          fi
-          if [ -z "$JARS" ]; then
-            JARS='build/libs/*-{version}.jar'
-            [ ! -d platforms/engine ] || JARS="platforms/engine/$JARS"
           fi
           mkdir -p release
           shopt -s nullglob

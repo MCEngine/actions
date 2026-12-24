@@ -108,7 +108,7 @@ For changing this repository:
 | Input | Default | Meaning |
 |---|---|---|
 | `tag` | empty | Tag to release; empty means `v{project-version}`. |
-| `jars` | empty | Empty means `build/libs/*-{version}.jar`, or `platforms/engine/build/libs/*-{version}.jar` when the tag has a `platforms/engine` module. Otherwise newline-separated globs; `{version}` is replaced, and each glob must match one jar. |
+| `jars` | `build/libs/*-{version}.jar` | Newline-separated globs; `{version}` is replaced, and each glob must match one jar. |
 | `java-version` | `25` | JDK used for the build. |
 | `assemble-task` | `assemble` | Gradle task that builds the jars. |
 
