@@ -30,9 +30,9 @@ updated: 2026-12-24
 
 - Runners: `ubuntu-latest` in both workflows.
 - JDK: Temurin, `java-version` input default `25`, in `.github/workflows/publish.yml` and `.github/workflows/release.yml`.
-- Actions: `actions/checkout@v6`, `actions/setup-java@v4`, `actions/upload-artifact@v4`, `actions/download-artifact@v4`.
+- Actions: `actions/checkout@v7`, `actions/setup-java@v6`, `actions/upload-artifact@v7`, `actions/download-artifact@v8`.
 - The repository has no version, tags or releases of its own.
 
 ## Last Change
 
-- [[2026-12-24-agent-skills|2026-12-24 Agent Skills]]
+- [[2026-12-24-newest-actions|2026-12-24 Newest Actions]]
