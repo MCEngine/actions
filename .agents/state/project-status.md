@@ -3,7 +3,7 @@ name: Project Status
 description: Current state of MCEngine/actions, including implemented workflows, check health and the versions the workflows pin, as last verified.
 tags:
   - agents/state
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 # Project Status
@@ -16,6 +16,8 @@ updated: 2026-12-23
 - Publish a merged `release/{version}` pull request to GitHub Packages and tag `v{version}`: complete, see [[publish-workflow]].
 - Publish to the Gradle Plugin Portal with `./gradlew publishPlugins`: complete, off by default, see [[publish-workflow]].
 - Build jars from the tag and create the GitHub release with changelog notes: complete, see [[release-workflow]].
+
+- Skills for callers in `skills/` and stand-alone maintainer skills in `.agents/skills/`.
 
 ## Build and Test Health
 
@@ -33,4 +35,4 @@ updated: 2026-12-23
 
 ## Last Change
 
-- [[2026-12-23-sha256-checkout|2026-12-23 SHA-256 Checkout]]
+- [[2026-12-24-agent-skills|2026-12-24 Agent Skills]]
