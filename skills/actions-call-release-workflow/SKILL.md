@@ -77,7 +77,7 @@ jobs:
 | Input | Type | Default | Meaning |
 |---|---|---|---|
 | `tag` | string | empty | Tag to release. Empty means `v{project-version}`. |
-| `jars` | string | empty | Empty means `build/libs/*-{version}.jar`, or the same folder below `platforms/engine` when the tag has that module. Otherwise one glob per line. `{version}` is replaced. |
+| `jars` | string | `build/libs/*-{version}.jar` | One glob per line. `{version}` is replaced. |
 | `java-version` | string | `25` | Temurin JDK for the build. |
 | `assemble-task` | string | `assemble` | One Gradle task that builds the jars. No tests run here. |
 

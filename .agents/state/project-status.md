@@ -35,4 +35,4 @@ updated: 2026-12-24
 
 ## Last Change
 
-- [[2026-12-24-server-jar-path|2026-12-24 Server Jar Path]]
+- [[2026-12-24-one-server-jar-path|2026-12-24 One Server Jar Path]]
