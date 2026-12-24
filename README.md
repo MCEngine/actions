@@ -77,6 +77,20 @@ jobs:
       tag: ${{ inputs.tag }}
 ```
 
+## Skills
+
+For using the workflows (each file is complete on its own):
+
+- [Call the Publish workflow](skills/actions-call-publish-workflow/SKILL.md)
+- [Call the Release workflow](skills/actions-call-release-workflow/SKILL.md)
+
+For changing this repository:
+
+- [Add a workflow input](.agents/skills/add-workflow-input/SKILL.md)
+- [Add a workflow output](.agents/skills/add-workflow-output/SKILL.md)
+- [Add a caller secret](.agents/skills/add-caller-secret/SKILL.md)
+- [Maintain agent docs](.agents/skills/maintain-agent-docs/SKILL.md)
+
 ## Inputs
 
 `publish.yml`
@@ -87,6 +101,7 @@ jobs:
 | `publish-packages` | `true` | Run `publish-task`. Set `false` for a plugin that publishes no library; the run still tests and tags. |
 | `build-task` | `build` | Gradle task that builds and tests. |
 | `publish-task` | `publish` | Gradle task that publishes to GitHub Packages. |
+| `publish-plugin-portal` | `false` | Run `./gradlew publishPlugins`. Needs the caller secrets `GRADLE_PUBLISH_KEY` and `GRADLE_PUBLISH_SECRET`. |
 
 `release.yml`
 

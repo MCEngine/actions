@@ -24,6 +24,7 @@ updated: 2026-12-04
 |------|---------|
 | `.github/workflows/publish.yml` | Reusable Publish: on a merged `release/{version}` pull request, builds, publishes to GitHub Packages (and optionally the Gradle Plugin Portal), then tags `v{version}`. |
 | `.github/workflows/release.yml` | Reusable Release: after Publish, builds the jars from the tag and creates the GitHub release with the version's changelog as notes. |
+| `skills/` | Published skills for repositories that call the workflows, one job per file. |
 | `README.md` | Human docs: caller snippets, input tables, caller conventions. |
 | `.claude/CLAUDE.md` | Imports this file. |
 
@@ -47,10 +48,17 @@ updated: 2026-12-04
 
 ## Skills
 
+For changing this repository:
+
 - [Add a Workflow Input](.agents/skills/add-workflow-input/SKILL.md): adding an input to `publish.yml` or `release.yml`.
 - [Add a Workflow Output](.agents/skills/add-workflow-output/SKILL.md): exposing a new output to the calling workflow.
 - [Add a Caller Secret](.agents/skills/add-caller-secret/SKILL.md): making a workflow read a new secret from the caller.
 - [Maintain Agent Docs](.agents/skills/maintain-agent-docs/SKILL.md): keeping `AGENTS.md` and `.agents/` current during every task.
+
+For calling the workflows from another repository (published, public contract only):
+
+- [actions-call-publish-workflow](skills/actions-call-publish-workflow/SKILL.md): publish and tag a merged release branch.
+- [actions-call-release-workflow](skills/actions-call-release-workflow/SKILL.md): create the GitHub release with jars and changelog.
 
 ## State and History
 

@@ -4,7 +4,7 @@ description: How the agent docs of MCEngine/actions are organized and kept curre
 metadata:
   tags: agents/skill area/agent-docs
   related: "project-status history-index"
-  updated: "2026-12-14"
+  updated: "2026-12-24"
 ---
 
 # Maintain Agent Docs
@@ -21,15 +21,20 @@ Outcome: `AGENTS.md` and `.agents/**` stay accurate after every change to this r
 | Folder | Holds |
 |--------|-------|
 | `.agents/workflows/` | Domain docs for `.github/workflows/` and the caller contract |
-| `.agents/skills/{skill-name}/SKILL.md` | Procedures, one folder per skill. |
+| `.agents/skills/{skill-name}/SKILL.md` | Procedures for changing this repository, one folder per skill. |
+| `skills/{skill-id}/SKILL.md` | Skills for users of the workflows, published on the website. Public contract only. |
 | `.agents/state/` | `project-status.md`, `open-work.md`, `known-issues.md` |
 | `.agents/history/` | `history-index.md` and `{YYYY}/{MM}/{YYYY-MM-DD}-{slug}.md` entries |
 | `.agents/decisions/` | `decisions-index.md` and `{NNNN}-{slug}.md` records |
 | `.agents/plans/` | Untracked working plans, ignored by `.gitignore` |
 
+## Skills Stand Alone
+
+An agent must be able to follow a skill, in `.agents/skills/` or in `skills/`, with only that `SKILL.md`: inline the facts it needs, one job each. Links are optional "Related" only. When a workflow input, output, permission, secret or caller convention changes, change the `skills/` file that shows it in the same commit.
+
 ## Naming and Links
 
-- File names are lowercase kebab-case `.md` and unique across all of `.agents/`.
+- File names are lowercase kebab-case `.md` and unique across all of `.agents/`, except each `SKILL.md`.
 - History entries: `.agents/history/{YYYY}/{MM}/{YYYY-MM-DD}-{slug}.md`. Decisions: `.agents/decisions/{NNNN}-{slug}.md`, numbered in sequence, never reused.
 - Inside `.agents/`, link with wikilinks by file name: `[[publish-workflow]]`. In YAML, quote them: `related: ["[[publish-workflow]]"]`.
 - `AGENTS.md` uses relative Markdown links only, such as `[Publish Workflow](.agents/workflows/publish-workflow.md)`.
@@ -43,7 +48,7 @@ Outcome: `AGENTS.md` and `.agents/**` stay accurate after every change to this r
 ## Steps
 
 1. Before the task, read `AGENTS.md`, [[project-status]], [[open-work]] and [[known-issues]], then the docs whose `source-paths` cover the files you will touch.
-2. When you change a workflow input, output, permission, secret or step, update [[publish-workflow]] or [[release-workflow]], and `README.md` per [[caller-contract]].
+2. When you change a workflow input, output, permission, secret or step, update [[publish-workflow]] or [[release-workflow]], `README.md`, and the matching file in `skills/`.
 3. When you add, move or remove a file, update the Repository Map in `AGENTS.md`, `source-paths`, and every link to it.
 4. Record unfinished work in [[open-work]] and new bugs or limitations in [[known-issues]]. Remove items that the task finished or fixed.
 5. Record a significant technical choice as a new decision record and add it to [[decisions-index]].
@@ -52,7 +57,7 @@ Outcome: `AGENTS.md` and `.agents/**` stay accurate after every change to this r
 8. Set `updated` to today's date (`date +%F`) on every file you changed or re-verified.
 9. From the repository root, check that file names are unique, every file starts with `---`, and every wikilink resolves:
    ```bash
-   find .agents -name '*.md' -exec basename {} \; | sort | uniq -d
+   find .agents -name '*.md' ! -name SKILL.md -exec basename {} \; | sort | uniq -d
    for f in AGENTS.md $(find .agents -name '*.md' -not -path '.agents/plans/*'); do head -n1 "$f" | grep -qx -- '---' || echo "$f"; done
    grep -rhoE '\[\[[^]|#]+' .agents | sed 's/\[\[//' | sort -u
    ```
