@@ -9,7 +9,7 @@ related:
   - "[[0002-release-runs-after-publish]]"
 source-paths:
   - .github/workflows/release.yml
-updated: 2026-12-04
+updated: 2026-12-25
 ---
 
 # Release Workflow
@@ -24,7 +24,8 @@ Release on `workflow_run` when Publish completes, or by hand with `workflow_disp
 ## Flow
 
 1. **Find the tag.** Skips a `workflow_run` that did not come from a `release/{version}`
-   pull request or a manual Publish. The tag is the `tag` input, or `v{project-version}`.
+   pull request or a manual Publish of this repository. A run started from a fork is skipped.
+   The version is read from the default branch, never from the commit of a pull request. The tag is the `tag` input, or `v{project-version}`.
 2. **Skip.** Stops when the tag does not exist or already has a release.
 3. **Build job.** Checks out the tag, runs `assemble-task`, and collects one jar per glob in
    `jars` (default `build/libs/*-{version}.jar`), ignoring sources and javadoc jars. The jars travel to the release job as a one-day workflow artifact.
@@ -35,6 +36,7 @@ Release on `workflow_run` when Publish completes, or by hand with `workflow_disp
 
 ## Invariants
 
+- **A release starts for the version on `master`.** When a newer version merged before the run started, release the older tag by hand with the `tag` input.
 - **Jars are built from the tagged commit**, never from the commit that started the run.
 - **The tagged `project-version` must match the tag**, or the collect step fails.
 - **Each `jars` glob must match exactly one jar.**

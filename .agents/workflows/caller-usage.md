@@ -10,7 +10,7 @@ related:
 source-paths:
   - .github/workflows/
   - README.md
-updated: 2026-12-04
+updated: 2026-12-25
 ---
 
 # Caller Usage
@@ -22,7 +22,7 @@ updated: 2026-12-04
 - Each caller keeps thin `.github/workflows/publish.yml` and `release.yml` files that call `MCEngine/actions/.github/workflows/{name}.yml@master`. The caller snippets are in `README.md` ("Using them from a plugin").
 - Callers pin `@master`, so a push to `master` here changes every caller's next run. There is no tag or release to stage a change behind. See [[0003-callers-pin-master]].
 - The workflows run in the caller's repository. Every `github.*` value, the `GITHUB_TOKEN` and the secrets belong to the caller.
-- The caller's Publish job passes `secrets: inherit`. The README Release snippet does not.
+- A caller passes no secret, except one that publishes to the Gradle Plugin Portal: it names `GRADLE_PUBLISH_KEY` and `GRADLE_PUBLISH_SECRET`. A caller that still has `secrets: inherit` keeps working.
 
 ## Checking a Change
 
