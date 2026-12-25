@@ -9,12 +9,21 @@ related:
   - "[[0001-release-branch-merge-gates-publish]]"
 source-paths:
   - .github/workflows/publish.yml
-updated: 2026-12-04
+updated: 2026-12-25
 ---
 
 # Publish Workflow
 
-File: `.github/workflows/publish.yml`. Inputs are declared under `on.workflow_call.inputs`: `java-version`, `publish-packages`, `publish-plugin-portal`, `build-task`, `publish-task`. The `README.md` input table lists all but `publish-plugin-portal` (see [[known-issues]]).
+File: `.github/workflows/publish.yml`. Inputs are declared under `on.workflow_call.inputs`: `java-version`, `publish-packages`, `publish-plugin-portal`, `build-task`, `publish-task`. The `README.md` input table lists them.
+
+## Jobs
+
+| Job | Permissions | Does |
+|---|---|---|
+| `check` | `contents: read` | Steps 1 to 3. Holds the outputs of the workflow. |
+| `build` | `contents: read`, `packages: read` | Step 4. |
+| `publish` | `contents: read`, `packages: write` | Step 5. |
+| `release` | `contents: write` | Step 6. Runs no Gradle. |
 
 ## Flow
 
@@ -34,10 +43,12 @@ File: `.github/workflows/publish.yml`. Inputs are declared under `on.workflow_ca
 
 - **The tag is created last.** A failed build or publish leaves no tag, so the next run
   tries again.
-- **`GITHUB_ACTOR` and `GITHUB_TOKEN` are set on the whole job**, because a caller's build
+- **Build and test code never sees a write token.** The checkouts of `build` and `publish` keep no
+  credentials, and `publish` uses no Gradle cache, because `build` writes that cache.
+- **`GITHUB_ACTOR` and `GITHUB_TOKEN` are set for every Gradle step**, because a caller's build
   resolves other plugins' libraries from GitHub Packages, not only when publishing.
-- **The Gradle Plugin Portal step reads the caller secrets `GRADLE_PUBLISH_KEY` and
-  `GRADLE_PUBLISH_SECRET`.** Callers pass them with `secrets: inherit`.
+- **The secrets `GRADLE_PUBLISH_KEY` and `GRADLE_PUBLISH_SECRET`** are declared under
+  `workflow_call.secrets`, optional, and read only by the Gradle Plugin Portal step.
 - **The caller grants the permissions:** `contents: write` for the tag and
   `packages: write` for the publish.
 - **Outputs** are `tag` and `published`. Changing either is a contract change, see

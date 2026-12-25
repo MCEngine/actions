@@ -3,7 +3,7 @@ name: Project Status
 description: Current state of MCEngine/actions, including implemented workflows, check health and the versions the workflows pin, as last verified.
 tags:
   - agents/state
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
 # Project Status
@@ -35,4 +35,4 @@ updated: 2026-12-24
 
 ## Last Change
 
-- [[2026-12-24-one-server-jar-path|2026-12-24 One Server Jar Path]]
+- [[2026-12-25-security-audit|2026-12-25 Security Audit]]

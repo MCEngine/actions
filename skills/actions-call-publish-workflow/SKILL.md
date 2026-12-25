@@ -3,7 +3,7 @@ name: actions-call-publish-workflow
 description: Lets a Gradle repository publish a merged release branch and tag it with the reusable Publish workflow of MCEngine/actions. Use it when setting up or fixing .github/workflows/publish.yml in a repository that should publish to GitHub Packages or the Gradle Plugin Portal.
 metadata:
   tags: agents/skill plugin/actions
-  updated: "2026-12-24"
+  updated: "2026-12-25"
 ---
 
 # Call the Publish Workflow
@@ -54,10 +54,10 @@ jobs:
       contents: write
       packages: write
     uses: MCEngine/actions/.github/workflows/publish.yml@master
-    secrets: inherit
 ```
 
 2. Both permissions are required: `contents: write` pushes the tag, `packages: write` publishes.
+   The workflow builds and tests with a token that can only read.
 
 3. Pass inputs under `with:` only when a default does not fit. All are optional.
 
@@ -70,8 +70,13 @@ jobs:
 | `publish-plugin-portal` | boolean | `false` | Run `./gradlew publishPlugins`. |
 
 4. For `publish-plugin-portal: true`, add the repository or organisation secrets `GRADLE_PUBLISH_KEY` and
-   `GRADLE_PUBLISH_SECRET`. `secrets: inherit` hands them over. GitHub only honours `inherit` for a caller in the
-   same organisation or enterprise as `MCEngine`.
+   `GRADLE_PUBLISH_SECRET`. Hand them over by name in the job, so no other secret leaves the repository:
+
+```yaml
+    secrets:
+      GRADLE_PUBLISH_KEY: ${{ secrets.GRADLE_PUBLISH_KEY }}
+      GRADLE_PUBLISH_SECRET: ${{ secrets.GRADLE_PUBLISH_SECRET }}
+```
 
 5. Release: on a branch `release/{version}` (no `v`), set `project-version={version}`, add
    `wiki/logs/{Major}/{Minor}/{Patch}/CHANGELOG.md` (the Release workflow uses it as notes), and merge the pull

@@ -39,7 +39,6 @@ jobs:
       contents: write
       packages: write
     uses: MCEngine/actions/.github/workflows/publish.yml@master
-    secrets: inherit
 ```
 
 `.github/workflows/release.yml`:
@@ -101,7 +100,18 @@ For changing this repository:
 | `publish-packages` | `true` | Run `publish-task`. Set `false` for a plugin that publishes no library; the run still tests and tags. |
 | `build-task` | `build` | Gradle task that builds and tests. |
 | `publish-task` | `publish` | Gradle task that publishes to GitHub Packages. |
-| `publish-plugin-portal` | `false` | Run `./gradlew publishPlugins`. Needs the caller secrets `GRADLE_PUBLISH_KEY` and `GRADLE_PUBLISH_SECRET`. |
+| `publish-plugin-portal` | `false` | Run `./gradlew publishPlugins`. Needs the secrets below. |
+
+A caller with `publish-plugin-portal: true` hands over the two secrets by name, and no other secret:
+
+```yaml
+    secrets:
+      GRADLE_PUBLISH_KEY: ${{ secrets.GRADLE_PUBLISH_KEY }}
+      GRADLE_PUBLISH_SECRET: ${{ secrets.GRADLE_PUBLISH_SECRET }}
+```
+
+Publish runs four jobs, each with only the permissions it needs: `check` reads the version, `build` tests with a
+token that can only read, `publish` uploads the packages, and `release` pushes the tag without running Gradle.
 
 `release.yml`
 

@@ -22,9 +22,12 @@ name: Publish
 # what the Release workflow builds its GitHub release from.
 #
 # The caller grants the permissions: contents: write to push the tag and
-# packages: write to publish. GITHUB_ACTOR and GITHUB_TOKEN are set for every
-# step, because a plugin that depends on another plugin's library resolves it
-# from GitHub Packages during the build, not only during the publish.
+# packages: write to publish. Each job takes only what it needs: the build and
+# its tests run code of many dependencies, so they get a token that can only
+# read, and the job that pushes the tag runs no Gradle. GITHUB_ACTOR and
+# GITHUB_TOKEN are set for every Gradle step, because a plugin that depends on
+# another plugin's library resolves it from GitHub Packages during the build,
+# not only during the publish.
 on:
   workflow_call:
     inputs:
@@ -53,22 +56,29 @@ on:
         required: false
         type: string
         default: publish
+    secrets:
+      GRADLE_PUBLISH_KEY:
+        description: Gradle Plugin Portal key, for publish-plugin-portal.
+        required: false
+      GRADLE_PUBLISH_SECRET:
+        description: Gradle Plugin Portal secret, for publish-plugin-portal.
+        required: false
     outputs:
       tag:
         description: The v{version} tag this run looked for.
-        value: ${{ jobs.release.outputs.tag }}
+        value: ${{ jobs.check.outputs.tag }}
       published:
         description: True when this run published and created the tag.
-        value: ${{ jobs.release.outputs.publish }}
+        value: ${{ jobs.check.outputs.publish }}
 
 jobs:
-  release:
+  check:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
-    env:
-      GITHUB_ACTOR: ${{ github.actor }}
-      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    timeout-minutes: 10
+    permissions:
+      contents: read
     outputs:
+      sha: ${{ steps.gate.outputs.sha }}
       tag: ${{ steps.release.outputs.tag }}
       publish: ${{ steps.release.outputs.publish }}
     steps:
@@ -142,8 +152,22 @@ jobs:
             echo "publish=true" >> "$GITHUB_OUTPUT"
           fi
 
+  build:
+    needs: check
+    if: needs.check.outputs.publish == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      packages: read
+    steps:
+      - name: Check out
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ needs.check.outputs.sha }}
+          persist-credentials: false
+
       - name: Set up JDK ${{ inputs.java-version }}
-        if: steps.release.outputs.publish == 'true'
         uses: actions/setup-java@v6
         with:
           distribution: temurin
@@ -151,29 +175,65 @@ jobs:
           cache: gradle
 
       - name: Build and test
-        if: steps.release.outputs.publish == 'true'
         env:
+          GITHUB_ACTOR: ${{ github.actor }}
+          GITHUB_TOKEN: ${{ github.token }}
           BUILD_TASK: ${{ inputs.build-task }}
         run: ./gradlew "$BUILD_TASK"
 
+  publish:
+    needs: [check, build]
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      packages: write
+    env:
+      GITHUB_ACTOR: ${{ github.actor }}
+      GITHUB_TOKEN: ${{ github.token }}
+    steps:
+      - name: Check out
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ needs.check.outputs.sha }}
+          persist-credentials: false
+
+      # No Gradle cache here: the build job wrote it after running the tests.
+      - name: Set up JDK ${{ inputs.java-version }}
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: ${{ inputs.java-version }}
+
       - name: Publish to GitHub Packages
-        if: steps.release.outputs.publish == 'true' && inputs.publish-packages
+        if: inputs.publish-packages
         env:
           PUBLISH_TASK: ${{ inputs.publish-task }}
         run: ./gradlew "$PUBLISH_TASK"
 
       - name: Publish to Gradle Plugin Portal
-        if: steps.release.outputs.publish == 'true' && inputs.publish-plugin-portal
+        if: inputs.publish-plugin-portal
         env:
           GRADLE_PUBLISH_KEY: ${{ secrets.GRADLE_PUBLISH_KEY }}
           GRADLE_PUBLISH_SECRET: ${{ secrets.GRADLE_PUBLISH_SECRET }}
         run: ./gradlew publishPlugins
 
+  release:
+    needs: [check, publish]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - name: Check out
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ needs.check.outputs.sha }}
+
       - name: Tag the release
-        if: steps.release.outputs.publish == 'true'
         env:
-          TAG: ${{ steps.release.outputs.tag }}
-          SHA: ${{ steps.gate.outputs.sha }}
+          TAG: ${{ needs.check.outputs.tag }}
+          SHA: ${{ needs.check.outputs.sha }}
           GITHUB_ACTOR_ID: ${{ github.actor_id }}
         run: |
           git config user.name "$GITHUB_ACTOR"
