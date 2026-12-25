@@ -79,7 +79,8 @@ jobs:
       - name: Check out
         uses: actions/checkout@v7
         with:
-          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+          # After a Publish run this is the default branch, never the commit of a pull request.
+          ref: ${{ github.sha }}
 
       - name: Find the tag and look for its release
         id: release
@@ -88,7 +89,13 @@ jobs:
           INPUT_TAG: ${{ inputs.tag }}
           RUN_EVENT: ${{ github.event.workflow_run.event }}
           RUN_BRANCH: ${{ github.event.workflow_run.head_branch }}
+          RUN_REPOSITORY: ${{ github.event.workflow_run.head_repository.full_name }}
         run: |
+          if [ "$GITHUB_EVENT_NAME" = "workflow_run" ] && [ "$RUN_REPOSITORY" != "$GITHUB_REPOSITORY" ]; then
+            echo "::notice::Publish ran for $RUN_REPOSITORY, not for this repository, nothing to release"
+            echo "release=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
           if [ "$GITHUB_EVENT_NAME" = "workflow_run" ] && [ "$RUN_EVENT" != "workflow_dispatch" ] \
             && ! [[ "$RUN_EVENT" = "pull_request" && "$RUN_BRANCH" =~ ^release/[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
             echo "::notice::Publish ran for $RUN_EVENT on $RUN_BRANCH, not for a release/{version} merge, nothing to release"
@@ -123,6 +130,7 @@ jobs:
         uses: actions/checkout@v7
         with:
           ref: refs/tags/${{ steps.release.outputs.tag }}
+          persist-credentials: false
 
       - name: Set up JDK ${{ inputs.java-version }}
         if: steps.release.outputs.release == 'true'
